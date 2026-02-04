@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html xml:lang="zh-TW" lang="zh-TW">
+
+<head>
+    <link href="../img/LOGO.png" rel="icon" type="image/gif">
+    <title>TTC-DOT(Target timeline coding digital observation tool)</title>
+    <meta http-equiv="content-type" content="text/html;charset=utf-8" />
+    <meta name="viewport" content="width=device-width">
+    <meta name="generator" content="Geany 1.32" />
+
+    <!-- Add icon library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-F3w7mX95PdgyTmZZMECAngseQB83DfGTowi0iMjiWaeVhAn4FJkqJByhZMI3AhiU" crossorigin="anonymous">
+    <!-- jQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
+</head>
+
+<body>
+    <button class="infoButton" , id="infoButton"><i class="fa fa-info-circle"></i></button>
+    <!-- The Modal -->
+    <div id="myModal" class="mymodel">
+        <!-- Modal content -->
+        <div class="mymodel-content">
+            <div class="mymodel-header">
+                <span class="close">&times;</span>
+                <h2>通用時間線標記數位觀課工具（Universal timeline coding digital observation tool）</h2>
+            </div>
+            <div class="mymodel-body">
+                <ul>
+                    <li>版本：1.0</li>
+                    <li>簡介：</li>
+                    <p>本程式基於赫爾辛基大學的Miikka Turkkila研究員所開發的開源程式轉製而成。<br>「通用時間線標記數位觀課工具」是以時間線標記為紀錄方式的數位工具。</p>
+                    <ul>
+                        <li>時間線標記：依據於課堂中所看到或聽到的事實依觀察焦點進行分類，並依據課堂時間進行輸入標記，產生課堂事實紀錄。</li>
+                        <li>通用：標記按鈕可依教師需求自行分類與定義。可參考小組學習觀察表、個別學生課堂行為時間線紀錄表、個別學生課程行為發生頻率紀錄表等觀課工具之分類使用。（請參閱此<a
+                                href="https://sites.google.com/view/ntnutdo/%E5%90%84%E5%BC%8F%E8%A7%80%E5%AF%9F%E7%B4%80%E9%8C%84%E8%A1%A8"
+                                target="_blank">連結</a>）</li>
+                    </ul><br>
+                    <li>使用說明：（可參閱此<a
+                            href="https://docs.google.com/presentation/d/1x3zIluqaKUHVUFNjyfhTfjJ1tPaGPdXd/edit?usp=sharing&ouid=106870025239283676885&rtpof=true&sd=true"
+                            target="_blank">連結</a>）</li><br>
+                    <ul>
+                        <li>START/PAUSE按鈕可啟動或停止計時器。</li>
+                        <li>編號按鈕可切換狀態，您可以按下啟用或再次按下以停用。這樣做可將當前時間保存為該事件的開始或停止時間。</li>
+                        <li>＋和－按鈕分別添加和刪除按鈕，請注意，刪除按鈕也會刪除該按鈕的已保存數據。按鈕數量上下限為2至12個。</li>
+                        <li>RENAME按鈕可讓您為每個按鈕命名。名稱存儲在本地（裝置），因此即使關閉視窗，它們通常會保持不變。請您不要使用無痕視窗。</li>
+                        <li>本程式可從紀錄的數據中繪製簡單的HTML5時間線橫條圖，您可以透過右鍵選單另存。</li>
+                        <li>本程式亦下載紀錄的數據csv文件。請注意，文件的第一行始終是“start0，stop0，start1...”，並且不會受到按鈕重新命名的影響。</li>
+                        <li>清除按鈕重置計時器，清除時間線並刪除所有數據。但是，它不會影響編號按鈕的名稱。</li>
+                    </ul><br>
+                    <li>授權說明：</li>
+                    <p>「通用時間線標記數位觀課工具」由國立臺灣師範大學製作，以創用CC姓名標示-非商業性-相同方式分享4.0國際授權條款釋出。（<a
+                            href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hant"
+                            target="_blank">https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hant</a>）<br>
+                        國立臺灣師範大學(2023)。通用時間線標記數位觀課工具。112年中小學教師專業發展人才培訓輔導計畫。<br>
+                        National Taiwan Normal University(2023). Universal timeline coding digital observation tool.
+                        The training and counseling plan for primary and secondary school teachers professional
+                        development at 2023.
+                    </p>
+                    <img id="logo" width="200" src="../img/LOGO.png" alt="logo" />
+                </ul>
+            </div>
+            <div class=" mymodel-footer">
+                <h4>
+                    <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hant">
+                        <img alt="Creative Commons License" style="border-width:0"
+                            src="https://i.creativecommons.org/l/by-nc-sa/4.0/80x15.png" />
+                    </a>
+                    計畫主持人：張民杰&emsp;程式協作：楊智翔
+                </h4>
+                This work is licensed under a
+                <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hant">Creative Commons
+                    Attribution-NonCommercial-ShareAlike
+                    4.0 International License
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="d-flex justify-content-center pt-4">
+            <div class="d-flex align-items-center">
+                <button class="btn btn-primary btn-lg px-4 fs-2" id="bM" value="Start"
+                    onclick="masterStartStop()">Start</button>
+            </div>
+            <div class="p-3">
+                <span class="fs-2" id="MasterTime" style="width: 150px;font-size: 32px;">00:00</span>
+            </div>
+            <div class="d-flex align-items-center">
+                <button class="btn btn-danger btn-lg px-4 fs-2" id="resetStop" onclick="resetStop()">Reset</button>
+            </div>
+        </div>
+        <hr>
+        <div class="row justify-content-evenly" id="setting">
+            <div class="row justify-content-evenly mb-3 fs-4 py-2">
+                <div class="col-5 col-sm-4 col-lg-3 d-flex justify-content-center" style=" background-color:gray;">
+                    <button class="btn fs-4" onclick="obReduse()">-</button>
+                    <div class="py-2">Objects</div>
+                    <button class="btn fs-4" onclick="obIncrease()">+</button>
+                </div>
+                <div class="col-6 col-sm-4 col-lg-3 d-flex justify-content-center" style="background-color:gray;">
+                    <button class="btn fs-4" onclick="beReduse()">-</button>
+                    <div class="py-2">Behaviors</div>
+                    <button class="btn fs-4" onclick="beIncrease()">+</button>
+                </div>
+            </div>
+
+            <div class="row justify-content-evenly">
+                <div class="col-5 col-sm-6 col-lg-3" id="obNamingDiv">
+                    <div class="form-floating mb-2">
+                        <input class="form-control" id="obName0" type="text" maxlength="20" placeholder="ob1">
+                        <label for="obName0">Object 1</label>
+                    </div>
+                    <div class="form-floating mb-2">
+                        <input class="form-control" id="obName1" type="text" maxlength="20" placeholder="ob2">
+                        <label for="obName1">Object 2</label>
+                    </div>
+                </div>
+                <div class="col-5 col-sm-6 col-lg-3" id="beNamingDiv">
+                    <div class="form-floating mb-2">
+                        <input class="form-control" id="beName0" type="text" maxlength="20" placeholder="be1">
+                        <label for="beName0">Behavior 1</label>
+                    </div>
+                    <div class="form-floating mb-2">
+                        <input class="form-control" id="beName1" type="text" maxlength="20" placeholder="be2">
+                        <label for="beName1">Behavior 2</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row d-flex justify-content-center" id="workDiv">
+        </div>
+        <hr>
+        <div class="d-flex justify-content-center align-items-center py-2 flex-wrap btn-group">
+            <button class="btn btn-secondary fs-4 m-1" onclick="showResult()">Show result</button>
+            <div class="form-floating m-1" id="input-group">
+                <input class="form-control" type="text" id="filename" placeholder="Filename">
+                <label for="filename">Filename</label>
+            </div>
+            <button class="btn btn-secondary m-1 fs-4" onclick="saveTimeline()"><i class="fa fa-download"></i> Download
+                Timeline</button>
+            <button class="btn btn-secondary m-1 fs-4" onclick="saveFreqBarchart()"><i class="fa fa-download"></i>
+                Download Barchart</button>
+            <button class="btn btn-secondary m-1 fs-4" onclick="getCsvdata()"><i class="fa fa-download"></i> Download
+                csv-file</button>
+        </div>
+        <br>
+        <div class="d-flex justify-content-center mb-5" id="divTimeline"></div>
+        <div class="d-flex justify-content-center" id="divFreqBarChart"></div>
+    </div>
+
+
+    <!-- Optional JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.1/dist/umd/popper.min.js"
+        integrity="sha384-W8fXfP3gkOKtndU4JGtKDvXbO53Wy8SZCQHczT5FMiiqmQfUpWbYdTil/SxwZgAN" crossorigin="anonymous">
+        </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.min.js"
+        integrity="sha384-skAcpIdS7UcVUC05LJ9Dxay8AXcDYfBJqt1CJ85S/CFujBsIzCIv+l9liuYLaMQ/" crossorigin="anonymous">
+        </script>
+    <script src="graph.js"></script>
+    <script src="TTC.js"></script>
+</body>
+
+</html>
