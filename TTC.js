@@ -4,6 +4,13 @@ var masterRunning = false;
 var running = []; // as many as buttons
 var startTime;
 var timelineColors = ["#3d8bfd", "#a370f7", "#479f76", "#997404", "#3a75c4", "#e63375", "#eda075", "#00b08c", "#9258c8", "#8c0032", "#fca311", "#009e60"];
+function isMobile() {
+  try {
+    document.createEvent("TouchEvent"); return true;
+  } catch (e) {
+    return false;
+  }
+}
 /* 
   *	info window control
   */
@@ -37,11 +44,10 @@ var beNum;//min2(wihle obNum 1~3) max3(whie obNum 4~6)
 var obNames = [];
 var beNames = [];
 
-function obIncrease() {
+function obIncrease(obname) {
   var obNamingDiv = document.getElementById("obNamingDiv");
   obNum = obNamingDiv.querySelectorAll("input").length;
-  var beNamingDiv = document.getElementById("beNamingDiv");
-  beNum = document.getElementById("beNamingDiv").querySelectorAll("input").length;
+
   if (obNum >= 6) {
     return alert("The Max number of objects is 6.");
   } else {
@@ -53,6 +59,7 @@ function obIncrease() {
 
     inpt.id = "obName" + obNum;
     inpt.type = "text";
+    inpt.value = obname;
     inpt.maxLength = "20";
     inpt.setAttribute("class", "form-control");
     inpt.setAttribute("placeholder", "Object " + obNum);
@@ -64,9 +71,8 @@ function obIncrease() {
     obNamingDiv.appendChild(obdiv);
   }
 }
-function beIncrease() {
-  var obNamingDiv = document.getElementById("obNamingDiv");
-  obNum = obNamingDiv.querySelectorAll("input").length;
+function beIncrease(bename) {
+
   var beNamingDiv = document.getElementById("beNamingDiv");
   beNum = beNamingDiv.querySelectorAll("input").length;
 
@@ -81,6 +87,7 @@ function beIncrease() {
 
     inpt.id = "beName" + beNum;
     inpt.type = "text";
+    inpt.value = bename;
     inpt.maxLength = "20";
     inpt.setAttribute("class", "form-control");
     inpt.setAttribute("placeholder", "Object " + beNum);
@@ -118,6 +125,41 @@ function beReduse() {
   }
 
 }
+
+function inptGen() {
+  clearInptDiv();
+  if (typeof (Storage) !== "undefined") {
+    if (localStorage.obInptNames && localStorage.beInptNames) {
+      var ob = JSON.parse(localStorage.obInptNames);
+      for (var i = 0; i < ob.length; i++) {
+        obIncrease(ob[i]);
+      }
+      var be = JSON.parse(localStorage.beInptNames);
+      for (var i = 0; i < be.length; i++) {
+        beIncrease(be[i]);
+      }
+    }
+    else {
+      for (i = 0; i < 2; i++) {
+        obIncrease('');
+        beIncrease('');
+      }
+    }
+  } else {
+    console.log("Sorry, your browser does not support web storage...");
+  }
+}
+
+function clearInptDiv() {
+  var obNamingDiv = document.getElementById("obNamingDiv");
+  var beNamingDiv = document.getElementById("beNamingDiv");
+  while (obNamingDiv.firstChild) {
+    obNamingDiv.removeChild(obNamingDiv.lastChild);
+  }
+  while (beNamingDiv.firstChild) {
+    beNamingDiv.removeChild(beNamingDiv.lastChild);
+  }
+}
 /*
 * start stop flow
 */
@@ -149,6 +191,9 @@ function masterStartStop() {
     if (emptyExist) {
       alert("The name can not be empty.");
       return;
+    } else {
+      localStorage.obInptNames = JSON.stringify(obNames);
+      localStorage.beInptNames = JSON.stringify(beNames);
     }
 
     startTime = new Date();
@@ -161,6 +206,11 @@ function masterStartStop() {
 
     //hide setting div
     document.getElementById("setting").classList.add("d-none");
+
+    //clean workDiv
+    /* while (workDiv.firstChild) {
+      workDiv.removeChild(workDiv.lastChild);
+    } */
 
     //generate work element: label, button, ...etc
     data = new Array(obNames.length);
@@ -184,6 +234,8 @@ function masterStartStop() {
       var oblabel = document.createElement("label");
       oblabel.setAttribute("class", "p-2 col-form-label fs-5 fw-bold text-break");
       oblabel.innerHTML = obname;
+      document.getElementById("pc_" + i).innerHTML = obname;
+      $("#pc_" + i).removeClass("d-none");
 
       lbldiv.appendChild(oblabel);
 
@@ -197,7 +249,7 @@ function masterStartStop() {
         inpt.setAttribute("class", "btn-check");
         inpt.setAttribute("autocomplete", "off");
         btn.setAttribute("onclick", "timeStamp(" + i + "," + j + ")");
-        btn.setAttribute("class", "btn my-2 mx-1 fs-5 fw-bold " + (touchSupport?"myhover":""));// + btnClass[j]);
+        btn.setAttribute("class", "btn my-2 mx-1 fs-5 fw-bold " + (touchSupport ? "myhover" : ""));// + btnClass[j]);
         //btn.style.backgroundColor = timelineColors[j];
         //btn.style.color = "white";
         btn.setAttribute("for", inpt.id);
@@ -221,9 +273,11 @@ function masterStartStop() {
         radio.prop('checked', true);
       }
     });
-    
+
   } else {
     stopAll();
+    $("#showresult").removeClass("disabled");
+    $("#download").removeClass("disabled");
   }
 }
 
@@ -246,23 +300,28 @@ function resetAll() {
   data = [];
   ticks = 0;
   masterRunning = false;
+  showResult = false;
+  createResult = false;
 
-  var obNamingDiv = document.getElementById("obNamingDiv");
-  var beNamingDiv = document.getElementById("beNamingDiv");
   var workDiv = document.getElementById("workDiv");
-  var timelineDiv = document.getElementById("divTimeline");
-  var freqDiv = document.getElementById("divFreqBarChart");
-  while (obNamingDiv.firstChild) {
-    obNamingDiv.removeChild(obNamingDiv.lastChild);
-  }
-  while (beNamingDiv.firstChild) {
-    beNamingDiv.removeChild(beNamingDiv.lastChild);
-  }
+  var timelineDiv = document.getElementById("divtimeline");
+  /* var freqDiv = document.getElementById("divFreqBarChart"); */
+  var piechartDiv = document.getElementById("divPieChart");
 
-  for (i = 0; i < 2; i++) {
-    obIncrease();
-    beIncrease();
+  $("#showresult").removeClass("disabled");
+  $("#download").removeClass("disabled");
+
+  for (var i = 0; i < obNames.length; i++) {
+    if ($("#pc_" + i).hasClass("active")) {
+      $("#pc_" + i).removeClass("active");
+    }
   }
+  if (!$("#divtimeline").hasClass("active")) {
+    $("#timeline").removeClass("active");
+  }
+  timelineDiv.className = "d-flex justify-content-center mb-5 d-none"
+
+  inptGen();
 
   while (workDiv.firstChild) {
     workDiv.removeChild(workDiv.lastChild);
@@ -270,12 +329,17 @@ function resetAll() {
   while (timelineDiv.firstChild) {
     timelineDiv.removeChild(timelineDiv.lastChild);
   }
-  while (freqDiv.firstChild) {
+  /* while (freqDiv.firstChild) {
     freqDiv.removeChild(freqDiv.lastChild);
+  } */
+  while (piechartDiv.firstChild) {
+    piechartDiv.removeChild(piechartDiv.lastChild);
   }
 
   $("#workDiv label").removeClass("disabled");
   document.getElementById("bM").setAttribute("class", "btn btn-primary btn-lg px-4 fs-2");
+  document.getElementById("showresult").setAttribute("class", "btn btn-secondary m-1 fs-4 dropdown-toggle disabled");
+  document.getElementById("download").setAttribute("class", "btn btn-secondary m-1 fs-4 dropdown-toggle disabled");
   $("#bM").html("Start");
   $("#setting").removeClass("d-none");
 }
@@ -290,6 +354,9 @@ function resetStop() {
 function timeStamp(ob, be) {
   var item = document.getElementById(ob + "-" + be);
   if (item.checked) {
+    /* setTimeout(function () {
+      item.checked = false;
+    }, 100); */
     data[ob].push([be, ticks]);
   } else if (data[ob].length % 2 != 0) {
     data[ob].push(["", ticks]);
@@ -365,3 +432,7 @@ function secToTimeString(secs) {
   return minutes + ':' + seconds;
 }
 
+window.addEventListener("online", function (event) {
+  event.stopPropagation();
+  console.log("網路已重新連線，但不會自動刷新頁面");
+});
